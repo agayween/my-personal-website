@@ -27,6 +27,37 @@
     .portrait { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 28%; border-radius: 26px; background: #eef0ff; }
     .button { display: inline-block; background: #635bdb; color: white; text-decoration: none; padding: 13px 25px; border-radius: 30px; margin-top: 28px; font-weight: 700; transition: .2s; }
     .button:hover { background: #4941b8; transform: translateY(-2px); }
+    .social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 17px;
+  border: 1px solid #e2e8f0;
+  border-radius: 30px;
+  background: white;
+  color: #334155;
+  text-decoration: none;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.social-link:hover {
+  transform: translateY(-3px);
+  border-color: #635bdb;
+  box-shadow: 0 5px 15px rgba(20,30,60,.08);
+}
+
+.social-link svg {
+  width: 19px;
+  height: 19px;
+}
     section { padding: 85px 0; }
     .section-title { font-size: 2.4rem; margin-bottom: 15px; letter-spacing: -1px; }
     .section-intro { color: #64748b; max-width: 650px; margin-bottom: 30px; }
@@ -72,6 +103,14 @@
         <h2>Building. Learning. Creating.</h2>
         <p>I'm A.G., an aspiring creator passionate about technology, learning, and building new things. Welcome to my corner of the internet.</p>
         <a href="#about" class="button">Discover More →</a>
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/gayween-a-1a8210317" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Visit my LinkedIn profile">
+            <strong>in</strong> LinkedIn
+          </a>
+          <a href="https://github.com/agayween" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Visit my GitHub profile">
+            <strong>⌘</strong> GitHub
+          </a>
+        </div>
       </div>
       <div class="portrait-wrap">
         <img class="portrait" src="profile.webp" alt="Portrait of A.G.">
