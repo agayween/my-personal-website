@@ -27,8 +27,8 @@ load=$(awk '{print $1}' /proc/loadavg)
 echo "Logical CPUs: $cores"
 echo "One-minute load: $load"
 
-awk -v load="$load" -v cores="$cores" 'BEGIN {
-    ratio = load / cores
+awk -v avg_load="$load" -v cores="$cores" 'BEGIN {
+    ratio = avg_load / cores
     printf "Load per CPU: %.2f\n", ratio
     if (ratio >= 2) print "CRITICAL: High system load"
     else if (ratio >= 1) print "CAUTION: Elevated system load"

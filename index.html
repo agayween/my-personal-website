@@ -3,168 +3,457 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="The personal portfolio of A.G.">
-  <meta name="theme-color" content="#f8fafc">
-  <title>A.G. | Personal Portfolio</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23635bdb'/%3E%3Ctext x='32' y='42' font-size='25' text-anchor='middle' font-family='Arial' font-weight='bold' fill='white'%3EAG%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Portfolio of A.G. — aspiring web developer and cybersecurity enthusiast.">
+  <meta name="theme-color" content="#101827">
+  <title>A.G. | Web Development & Cybersecurity</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { font-family: Arial, Helvetica, sans-serif; background: #f8fafc; color: #172033; line-height: 1.7; }
-    .container { width: min(1100px, 90%); margin: auto; }
-    header { background: rgba(255,255,255,.95); border-bottom: 1px solid #e9edf3; position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px); }
-    nav { min-height: 75px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .logo { font-size: 1.8rem; font-weight: 800; color: #635bdb; text-decoration: none; letter-spacing: -1px; }
-    nav ul { display: flex; list-style: none; gap: 25px; }
-    nav ul a { color: #475569; text-decoration: none; font-weight: 600; }
-    nav ul a:hover { color: #635bdb; }
-    .hero { min-height: 570px; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 55px; padding: 75px 0; }
-    .eyebrow { color: #635bdb; font-size: .85rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
-    h1 { font-size: clamp(3.2rem, 7vw, 5.5rem); line-height: 1.08; letter-spacing: -4px; margin: 15px 0; }
-    .hero h2 { font-size: clamp(1.4rem, 3vw, 2rem); color: #475569; font-weight: 500; }
-    .hero p { max-width: 600px; color: #64748b; font-size: 1.1rem; margin-top: 20px; }
-    .portrait-wrap { justify-self: center; width: min(100%, 340px); aspect-ratio: 4 / 5; padding: 10px; border-radius: 34px; background: white; border: 1px solid #e7ebf1; box-shadow: 0 24px 60px rgba(20,30,60,.12); transform: rotate(2deg); }
-    .portrait { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 28%; border-radius: 26px; background: #eef0ff; }
-    .button { display: inline-block; background: #635bdb; color: white; text-decoration: none; padding: 13px 25px; border-radius: 30px; margin-top: 28px; font-weight: 700; transition: .2s; }
-    .button:hover { background: #4941b8; transform: translateY(-2px); }
-    .social-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 18px;
-}
+    :root {
+      --bg: #101827;
+      --surface: #172235;
+      --surface-light: #1d2b40;
+      --text: #f1f5f9;
+      --muted: #a8b5c7;
+      --accent: #69a7ff;
+      --border: rgba(255,255,255,.10);
+      --max: 1080px;
+    }
 
-.social-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 10px 17px;
-  border: 1px solid #e2e8f0;
-  border-radius: 30px;
-  background: white;
-  color: #334155;
-  text-decoration: none;
-  font-weight: 700;
-  transition: .2s;
-}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; }
+    .container { width: min(var(--max), 90%); margin: auto; }
 
-.social-link:hover {
-  transform: translateY(-3px);
-  border-color: #635bdb;
-  box-shadow: 0 5px 15px rgba(20,30,60,.08);
-}
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(16,24,39,.94);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+    nav {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+    .logo {
+      color: var(--accent);
+      font-size: 1.5rem;
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: -1px;
+    }
+    nav ul {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+    nav a:not(.logo) {
+      color: var(--muted);
+      font-size: .92rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    nav a:hover { color: var(--accent); }
 
-.social-link svg {
-  width: 19px;
-  height: 19px;
-}
-    section { padding: 85px 0; }
-    .section-title { font-size: 2.4rem; margin-bottom: 15px; letter-spacing: -1px; }
-    .section-intro { color: #64748b; max-width: 650px; margin-bottom: 30px; }
-    .about-card, .project-card, .skill-card { background: white; border: 1px solid #e7ebf1; border-radius: 18px; padding: 30px; box-shadow: 0 8px 30px rgba(20,30,60,.04); }
-    .about-card p, .project-card p, .skill-card p { color: #64748b; }
-    .skills-grid, .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 25px; }
-    .skill-card h3, .project-card h3 { margin-bottom: 8px; }
-    .project-card { transition: .2s; }
-    .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 35px rgba(20,30,60,.08); }
-    #about, #projects { background: white; }
-    .contact-card { background: #eef0ff; padding: 45px; border-radius: 22px; }
-    .contact-card p { color: #64748b; }
-    footer { padding: 30px 0; text-align: center; color: #94a3b8; border-top: 1px solid #e7ebf1; font-size: .9rem; }
-    @media (max-width: 700px) {
+    .hero {
+      min-height: 590px;
+      display: grid;
+      grid-template-columns: 1.35fr .65fr;
+      align-items: center;
+      gap: 60px;
+      padding-top: 75px;
+      padding-bottom: 75px;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 18px 0;
+      font-size: clamp(3rem, 7vw, 5.2rem);
+      line-height: 1.06;
+      letter-spacing: -3px;
+    }
+    .hero h2 {
+      color: #c4d5ec;
+      font-size: clamp(1.25rem, 3vw, 1.8rem);
+      font-weight: 500;
+    }
+    .hero p, .section-intro {
+      max-width: 660px;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .portrait-wrap {
+      width: min(100%, 290px);
+      aspect-ratio: 4 / 5;
+      justify-self: center;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      background: var(--surface);
+      box-shadow: 0 25px 65px rgba(0,0,0,.25);
+    }
+    .portrait {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center 28%;
+      border-radius: 19px;
+    }
+    .actions, .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 27px;
+    }
+    .button {
+      display: inline-block;
+      padding: 11px 20px;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      background: var(--accent);
+      color: #0d1929;
+      font-weight: 750;
+      text-decoration: none;
+      transition: .2s;
+    }
+    .button:hover { transform: translateY(-2px); background: #91bdff; }
+    .button.secondary {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .button.secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    section { padding: 82px 0; }
+    section:nth-of-type(even) { background: rgba(255,255,255,.018); }
+    .section-label {
+      color: var(--accent);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .section-title {
+      margin-top: 8px;
+      font-size: clamp(2rem, 4vw, 2.7rem);
+      letter-spacing: -1px;
+    }
+    .section-intro { margin: 12px 0 30px; }
+
+    .about-card, .project-card, .skill-card, .learning-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 27px;
+    }
+    .about-card p { color: var(--muted); }
+    .about-card p + p { margin-top: 14px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .card-tag {
+      display: inline-block;
+      margin-bottom: 13px;
+      color: var(--accent);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .project-card h3, .skill-card h3, .learning-card h3 {
+      margin-bottom: 9px;
+      font-size: 1.2rem;
+    }
+    .project-card p, .skill-card p, .learning-card p {
+      color: var(--muted);
+      font-size: .95rem;
+    }
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      transition: transform .2s, border-color .2s;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(105,167,255,.55);
+    }
+    .project-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .project-link:hover { text-decoration: underline; }
+    .skill-card ul {
+      padding-left: 19px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: .93rem;
+    }
+    .learning-card { margin-top: 18px; }
+
+    .contact-card {
+      padding: 40px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: linear-gradient(135deg, #1b2c45, #172235);
+    }
+    .contact-card p { max-width: 680px; color: var(--muted); margin-top: 12px; }
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      color: #8493a8;
+      text-align: center;
+      font-size: .88rem;
+    }
+
+    @media (max-width: 720px) {
       nav { flex-direction: column; justify-content: center; padding: 15px 0; }
-      nav ul { gap: 15px; font-size: .85rem; flex-wrap: wrap; justify-content: center; }
-      .hero { grid-template-columns: 1fr; gap: 35px; padding: 65px 0; text-align: center; }
+      nav ul { justify-content: center; gap: 12px 18px; }
+      .hero { grid-template-columns: 1fr; gap: 35px; text-align: center; padding-top: 55px; }
       .hero-copy { order: 1; }
-      .portrait-wrap { order: 0; width: min(70%, 260px); }
+      .portrait-wrap { order: 0; width: min(65%, 230px); }
+      .actions, .social-links { justify-content: center; }
       h1 { letter-spacing: -2px; }
-      .skills-grid, .projects-grid { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
       section { padding: 60px 0; }
-      .contact-card { padding: 28px; }
+      .contact-card { padding: 27px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
   <header>
-    <nav class="container">
-      <a href="#home" class="logo">A.G.</a>
+    <nav class="container" aria-label="Main navigation">
+      <a class="logo" href="#home">A.G.</a>
       <ul>
-        <li><a href="#home">Home</a></li><li><a href="#about">About</a></li>
-        <li><a href="#skills">Interests</a></li><li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#learning">Learning</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
   </header>
+
   <main>
     <section class="hero container" id="home">
       <div class="hero-copy">
         <div class="eyebrow">Personal Portfolio</div>
         <h1>Hello, I'm A.G.</h1>
-        <h2>Building. Learning. Creating.</h2>
-        <p>I'm A.G., an aspiring creator passionate about technology, learning, and building new things. Welcome to my corner of the internet.</p>
-        <a href="#about" class="button">Discover More →</a>
+        <h2>Aspiring Web Developer & Cybersecurity Enthusiast</h2>
+        <p>
+          I'm building practical skills through hands-on projects, exploring
+          web development, Linux, and cybersecurity. I enjoy learning how
+          technology works and turning that knowledge into useful projects.
+        </p>
+        <div class="actions">
+          <a class="button" href="#projects">Explore My Projects</a>
+          <a class="button secondary" href="#contact">Get in Touch</a>
+        </div>
         <div class="social-links">
-          <a href="https://www.linkedin.com/in/gayween-a-1a8210317" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Visit my LinkedIn profile">
-            <strong>in</strong> LinkedIn
-          </a>
-          <a href="https://github.com/agayween" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Visit my GitHub profile">
-            <strong>⌘</strong> GitHub
-          </a>
+          <a class="button secondary" href="https://github.com/agayween" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="button secondary" href="https://www.linkedin.com/in/gayween-a-1a8210317" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </div>
       </div>
       <div class="portrait-wrap">
         <img class="portrait" src="profile.webp" alt="Portrait of A.G.">
       </div>
     </section>
-    <section id="about"><div class="container">
-      <h2 class="section-title">About Me</h2>
-      <div class="about-card"><p>I'm someone who believes in continuous learning, creativity, and exploring new possibilities. This website is a place to share my journey, interests, and the things I create along the way.</p></div>
-    </div></section>
-    <section id="skills"><div class="container">
-      <h2 class="section-title">My Interests</h2>
-      <p class="section-intro">Some of the areas I'm interested in exploring and developing.</p>
-      <div class="skills-grid">
-        <div class="skill-card"><h3>💻 Technology</h3><p>Exploring technology and discovering new tools.</p></div>
-        <div class="skill-card"><h3>🎨 Creativity</h3><p>Finding new ways to express ideas and create.</p></div>
-        <div class="skill-card"><h3>📚 Learning</h3><p>Developing new knowledge and skills.</p></div>
-        <div class="skill-card"><h3>🚀 Building</h3><p>Turning ideas into real projects and experiences.</p></div>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-label">Introduction</div>
+        <h2 class="section-title">About Me</h2>
+        <p class="section-intro">A practical, project-based approach to learning technology.</p>
+        <div class="about-card">
+          <p>
+            I'm an aspiring developer with an interest in building clean,
+            accessible websites and understanding the systems behind them.
+            My current work combines front-end web development with hands-on
+            Linux exploration.
+          </p>
+          <p>
+            I use projects to strengthen my skills, document what I learn,
+            troubleshoot problems, and build a foundation for opportunities
+            in web development and cybersecurity.
+          </p>
+        </div>
       </div>
-    </div></section>
-    <section id="projects"><div class="container">
-      <h2 class="section-title">My Projects</h2>
-      <p class="section-intro">A collection of things I'm working on.</p>
-      <div class="projects-grid">
-        <div class="project-card"><h3>My First Website</h3><p>My first personal website, built using HTML, CSS, and GitHub Pages.</p></div>
-        <div class="project-card"><h3>More Coming Soon</h3><p>This space is reserved for future projects, ideas, and experiments.</p></div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-label">What I'm Developing</div>
+        <h2 class="section-title">Technical Skills</h2>
+        <p class="section-intro">Tools and areas I've been working with through my projects and learning.</p>
+        <div class="grid">
+          <article class="skill-card">
+            <h3>Web Development</h3>
+            <ul>
+              <li>HTML fundamentals</li>
+              <li>CSS and responsive layouts</li>
+              <li>Website structure and accessibility basics</li>
+              <li>GitHub Pages deployment</li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <h3>Linux & Command Line</h3>
+            <ul>
+              <li>Kali Linux and XFCE</li>
+              <li>Terminal navigation and file management</li>
+              <li>Bash scripting fundamentals</li>
+              <li>Package and development tool setup</li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <h3>Cybersecurity Foundations</h3>
+            <ul>
+              <li>Ethical hacking studies in progress</li>
+              <li>Linux system awareness</li>
+              <li>Network security concepts</li>
+              <li>Technical troubleshooting</li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <h3>Development Workflow</h3>
+            <ul>
+              <li>Git and GitHub basics</li>
+              <li>Version control and commits</li>
+              <li>Project documentation</li>
+              <li>Testing and iterative improvement</li>
+            </ul>
+          </article>
+        </div>
       </div>
-    </div></section>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-label">Selected Work</div>
+        <h2 class="section-title">Projects</h2>
+        <p class="section-intro">Practical projects that demonstrate what I'm learning and building.</p>
+        <div class="grid">
+          <article class="project-card">
+            <div class="card-tag">Web Development</div>
+            <h3>Personal Portfolio Website</h3>
+            <p>
+              A personal website built with HTML and CSS and published with
+              GitHub Pages. It brings together my introduction, projects,
+              professional links, and contact information.
+            </p>
+            <a class="project-link" href="https://agayween.github.io/my-personal-website/" target="_blank" rel="noopener noreferrer">View live website ↗</a>
+            <a class="project-link" href="https://github.com/agayween/my-personal-website" target="_blank" rel="noopener noreferrer">View source code ↗</a>
+          </article>
+
+          <article class="project-card">
+            <div class="card-tag">Bash · Linux</div>
+            <h3>Kali Live USB Health Monitor</h3>
+            <p>
+              A Bash script that reports available memory, CPU load,
+              root filesystem usage, swap configuration, and
+              memory-intensive processes on a Kali Linux system.
+            </p>
+            <a class="project-link" href="scripts/kali-health.sh">Inspect the script ↗</a>
+            <a class="project-link" href="docs/KALI_LIVE_USB_OPTIMIZATION.md">Read the project notes ↗</a>
+          </article>
+
+          <article class="project-card">
+            <div class="card-tag">Linux · Documentation</div>
+            <h3>Kali Live USB Setup Guide</h3>
+            <p>
+              Documentation for restoring a development environment
+              on a non-persistent Kali Live USB, including Git,
+              development tools, and project setup.
+            </p>
+            <a class="project-link" href="docs/KALI_SETUP.md">Read the setup guide ↗</a>
+          </article>
+
+          <article class="project-card">
+            <div class="card-tag">Documentation</div>
+            <h3>Live USB Optimization Notes</h3>
+            <p>
+              A practical reference for system health checks,
+              monitoring thresholds, and safe troubleshooting
+              considerations for a Kali Live environment.
+            </p>
+            <a class="project-link" href="docs/KALI_LIVE_USB_OPTIMIZATION.md">Read the documentation ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="learning">
+      <div class="container">
+        <div class="section-label">Development</div>
+        <h2 class="section-title">Education & Ongoing Learning</h2>
+        <div class="learning-card">
+          <h3>Ethical Hacking Studies</h3>
+          <p>
+            Studying toward the Certified Ethical Hacker (CEH) credential
+            through EC-Council University. This is currently in progress.
+          </p>
+        </div>
+        <div class="learning-card">
+          <h3>Continuous Project-Based Learning</h3>
+          <p>
+            Developing my skills through practical website development,
+            Linux command-line work, Bash scripting, and technical
+            documentation.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <section id="contact">
       <div class="container">
         <div class="contact-card">
-          <h2 class="section-title">Let's Connect</h2>
+          <div class="section-label">Let's Connect</div>
+          <h2 class="section-title">Open to Opportunities</h2>
           <p>
-            I'm always open to meaningful conversations, career opportunities,
-            collaborations, and interesting projects. Whether you're a recruiter,
-            hiring manager, developer, or simply stopping by, I'd love to hear from you.
+            I'm interested in opportunities to grow in web development,
+            Linux, and cybersecurity. I'm also happy to connect with
+            recruiters, developers, mentors, and people working on
+            interesting projects.
           </p>
-
-          <div class="social-links">
-            <a href="mailto:agayween@gmail.com" class="button">
-              <strong>Email Me</strong>
-            </a>
-            <a href="https://www.linkedin.com/in/gayween-a-1a8210317"
-               class="social-link" target="_blank" rel="noopener noreferrer">
-              <strong>in</strong> LinkedIn
-            </a>
-            <a href="https://github.com/agayween"
-               class="social-link" target="_blank" rel="noopener noreferrer">
-              <strong>GitHub</strong>
-            </a>
+          <div class="actions">
+            <a class="button" href="mailto:agayween@gmail.com">Email Me</a>
+            <a class="button secondary" href="https://www.linkedin.com/in/gayween-a-1a8210317" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a class="button secondary" href="https://github.com/agayween" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
         </div>
       </div>
     </section>
   </main>
-  <footer><div class="container">© 2026 A.G. | Built with curiosity.</div></footer>
+
+  <footer>
+    <div class="container">© 2026 A.G. · Built with curiosity and continuous learning.</div>
+  </footer>
 </body>
 </html>
